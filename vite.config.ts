@@ -18,10 +18,13 @@ export default defineConfig({
   },
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/lib/index.ts'),
-      name: 'PaperInPaper',
+      // `index`: the React canvas. `core`: the same state, layout and space management without React.
+      entry: {
+        index: resolve(__dirname, 'src/lib/index.ts'),
+        core: resolve(__dirname, 'src/lib/headless.ts'),
+      },
       formats: ['es', 'cjs'],
-      fileName: (format) => `index.${format === 'es' ? 'mjs' : 'cjs'}`,
+      fileName: (format, entryName) => `${entryName}.${format === 'es' ? 'mjs' : 'cjs'}`,
     },
     rollupOptions: {
       external: ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client'],

@@ -31,6 +31,8 @@ npm install @keyhole-koro/paper-in-paper
 | `react`     | `^19`   |
 | `react-dom` | `^19`   |
 
+Only the React canvas needs them. The [core entry](#without-react-core) does not.
+
 No animation library is needed: papers glide to new positions and sizes with CSS
 transitions and fade in with the Web Animations API. Both are turned off when the reader
 prefers reduced motion.
@@ -292,6 +294,43 @@ space management folds the least important paper into an index label, and if tha
 enough closes an indexed paper that still takes room. It never takes away a room's last
 paper, and leaves just-opened, pinned and focused papers alone. See
 [`docs/layout-spec.md`](./docs/layout-spec.md).
+
+## Without React (`/core`)
+
+`@keyhole-koro/paper-in-paper/core` is the same state, layout and space management without
+React, for a host that draws the papers itself (plain DOM, another framework, a server). It
+never loads React. `Paper.content` is not read by the core, so it can be anything, such as
+`null` or your own handle.
+
+```ts
+import {
+  buildPaperMap,
+  createInitialState,
+  createPaperStore,
+  resolvePaperCanvasConfig,
+} from '@keyhole-koro/paper-in-paper/core';
+
+const config = resolvePaperCanvasConfig({ paperNode: { headerHeight: 34 } });
+const store = createPaperStore({ state: createInitialState(buildPaperMap(papers), config), config });
+store.setCanvasSize({ width: 1200, height: 800 });
+store.dispatch({ type: 'OPEN_NODE', parentId: 'root', childId: 'a' });
+
+const { layout, indexLabels } = store.getSnapshot();
+for (const [id, entry] of layout.entries) {
+  // entry.allocatedRect: where the paper goes, in canvas pixels.
+  // entry.policy.mode: 'expanded', 'indexed-branch' (no header, children only) or 'indexed-leaf' (not drawn).
+  // entry.roomLayout.contentRect: the paper's own content, relative to its room (below the header).
+}
+// indexLabels: the tabs for indexed papers, on the canvas's left edge. A click dispatches LABEL_CLICK_BOOST.
+```
+
+The store settles space after every command, as the React canvas does: a cramped room folds
+its least important paper into an index label, and then closes indexed papers. Dispatch
+`FOCUS_NODE` when the reader touches a paper, so attention follows the reader.
+
+It also exports `reduce`, `computeCanvasLayout`, `settleSpace`, `buildIndexLabels` and the
+colour helpers (`getPaperTone`, `resolveColorContextOf`), for a host that drives them without
+the store.
 
 ## Documentation
 

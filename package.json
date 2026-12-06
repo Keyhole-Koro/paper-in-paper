@@ -1,6 +1,6 @@
 {
   "name": "@keyhole-koro/paper-in-paper",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": false,
   "type": "module",
   "description": "React library for hierarchical paper tree visualization with drag-and-drop",
@@ -19,6 +19,11 @@
       "types": "./dist/types/index.d.ts",
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs"
+    },
+    "./core": {
+      "types": "./dist/types/headless.d.ts",
+      "import": "./dist/core.mjs",
+      "require": "./dist/core.cjs"
     }
   },
   "main": "./dist/index.cjs",
@@ -47,6 +52,14 @@
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",

@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
+
+### Added
+
+- **`@keyhole-koro/paper-in-paper/core`**: the store, commands, layout, space management,
+  index labels and colours without React, for hosts that draw the papers themselves. It
+  never loads React (a test fails if it does). See "Without React (`/core`)" in the README.
+- `react` and `react-dom` are optional peer dependencies, because the core entry does not
+  need them. The React canvas still needs them.
 
 ### Removed (breaking)
 
